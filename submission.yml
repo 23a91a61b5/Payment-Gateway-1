@@ -1,0 +1,13 @@
+version: "1.0"
+setup:
+  - npm install --prefix backend
+  - echo "Setup complete"
+start:
+  - docker-compose up -d
+test:
+  - curl http://localhost:8000/api/v1/test/jobs/status
+verify:
+  - curl -f http://localhost:8000/api/v1/test/jobs/status
+  - docker exec postgres_gateway psql -U gateway_user -d payment_gateway -c "\dt"
+shutdown:
+  - docker-compose down

@@ -1,0 +1,23 @@
+<div data-test-id="api-docs">
+  <h2>Integration Guide</h2>
+  <section data-test-id="section-create-order">
+    <h3>1. Create Order (Backend)</h3>
+    <pre data-test-id="code-snippet-create-order"><code>
+curl -X POST http://localhost:8000/api/v1/payments \
+  -H "X-Api-Key: key_test_abc123" \
+  -H "idempotency-key: unique_uuid_here" \
+  -d '{"amount": 5000, "method": "upi"}'
+    </code></pre>
+  </section>
+  
+  <section data-test-id="section-sdk-integration">
+    <h3>2. SDK Integration (Frontend)</h3>
+    <pre data-test-id="code-snippet-sdk"><code>
+const checkout = new PaymentGateway({
+  orderId: 'pay_123...',
+  onSuccess: (res) => console.log(res)
+});
+checkout.open();
+    </code></pre>
+  </section>
+</div>
